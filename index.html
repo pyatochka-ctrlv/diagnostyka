@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Діагностика пульта · урок 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage" class="stage">
+    <!-- креслярська рамка -->
+    <div class="frame"></div>
+    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+
+    <header class="titleblock">
+      <div class="tb-cell tb-main mono">ДІАГНОСТИКА</div>
+      <div class="tb-cell mono">КОНСТРУКТОРСЬКЕ БЮРО · LetMe/teens</div>
+      <div class="tb-spacer"></div>
+      <div class="tb-cell mono">МОДЕЛЬ ПЕ-08</div>
+      <div class="tb-cell mono" id="sheet">АРК. 1 / 3</div>
+    </header>
+
+    <!-- ============ СТАРТ ============ -->
+    <section id="screen-start" class="screen active">
+      <div class="start-head">
+        <div class="dimline"><span class="mono">ПУЛЬТ ЕМОЦІЙ · ФІНАЛ МОДУЛЯ</span></div>
+        <h1 id="start-title">Діагностика пульта</h1>
+        <p class="sub mono" id="start-sub">Конструкторське бюро · урок 8</p>
+      </div>
+      <div class="cases" id="cases"></div>
+      <p class="hint">Оберіть справу, яку обрали діти · клавіші 1–4</p>
+      <button class="reset-lesson" id="btn-reset-lesson" type="button">Скинути урок</button>
+    </section>
+
+    <!-- ============ ДІАГНОСТИКА ============ -->
+    <section id="screen-diag" class="screen">
+      <div class="left">
+        <article class="case-card" id="case-card">
+          <div class="cc-strip mono"><span id="cc-num">СПРАВА №1</span><span>НА ДІАГНОСТИКУ</span></div>
+          <div class="cc-body">
+            <div class="cc-emoji" id="cc-emoji">📁</div>
+            <div class="cc-texts">
+              <h2 id="cc-title">Чужа похвала</h2>
+              <p id="cc-text"></p>
+            </div>
+          </div>
+        </article>
+
+        <div class="qblock" id="qblock">
+          <div class="steps" id="steps">
+            <span class="step" data-i="0">① дисплей</span>
+            <span class="step" data-i="1">② датчики</span>
+            <span class="step" data-i="2">③ кнопки</span>
+          </div>
+          <div class="question" id="question">
+            <span class="qnum" id="qnum">①</span><span class="qtext" id="qtext"></span>
+          </div>
+          <div class="chips" id="chips"></div>
+          <div class="think mono" id="think">Спершу подумайте самі… · 👀 Приклади — пробіл</div>
+        </div>
+
+        <div class="done-block" id="done-block">
+          <div class="done-title">Пульт зібрано й увімкнено!</div>
+          <div class="done-sub">Ось ваш план спокою для цієї справи: назвати → помітити → натиснути паузу.</div>
+          <div class="done-actions">
+            <button class="big-btn primary" id="btn-next-case" type="button">Наступна справа ▶</button>
+            <button class="big-btn" id="btn-again" type="button">↺ Ще раз</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- креслення пульта -->
+      <svg class="blueprint" id="blueprint" viewBox="0 0 840 940" width="840" height="940" aria-label="Пульт емоцій">
+        <defs>
+          <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="7" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="glow-soft" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="10" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+            <path d="M0,1 L10,5 L0,9 z" fill="#7FA6FF"/>
+          </marker>
+          <clipPath id="screen-clip"><rect x="70" y="123" width="420" height="134" rx="8"/></clipPath>
+        </defs>
+
+        <!-- розмірні лінії -->
+        <g class="dims">
+          <line x1="80" y1="120" x2="640" y2="120" class="dim" marker-start="url(#arr)" marker-end="url(#arr)"/>
+          <line x1="80" y1="108" x2="80" y2="156" class="ext"/>
+          <line x1="640" y1="108" x2="640" y2="156" class="ext"/>
+          <rect x="310" y="104" width="100" height="32" class="dim-bg"/>
+          <text x="360" y="128" class="dim-t">560</text>
+
+          <line x1="36" y1="160" x2="36" y2="900" class="dim" marker-start="url(#arr)" marker-end="url(#arr)"/>
+          <line x1="24" y1="160" x2="76" y2="160" class="ext"/>
+          <line x1="24" y1="900" x2="76" y2="900" class="ext"/>
+          <rect x="20" y="480" width="32" height="100" class="dim-bg"/>
+          <text x="36" y="530" class="dim-t" transform="rotate(-90 36 530)" dy="8">740</text>
+        </g>
+
+        <!-- виноски -->
+        <g class="callouts">
+          <g class="callout" id="co-0">
+            <line x1="590" y1="350" x2="710" y2="350" class="leader"/><circle cx="590" cy="350" r="5" class="leader-dot"/>
+            <circle cx="744" cy="350" r="32" class="co-c"/><text x="744" y="362" class="co-n">1</text>
+            <g class="co-ok"><circle cx="770" cy="325" r="15"/><text x="770" y="333">✓</text></g>
+            <text x="744" y="413" class="co-l">ДИСПЛЕЙ</text>
+          </g>
+          <g class="callout" id="co-1">
+            <line x1="590" y1="520" x2="710" y2="520" class="leader"/><circle cx="590" cy="520" r="5" class="leader-dot"/>
+            <circle cx="744" cy="520" r="32" class="co-c"/><text x="744" y="532" class="co-n">2</text>
+            <g class="co-ok"><circle cx="770" cy="495" r="15"/><text x="770" y="503">✓</text></g>
+            <text x="744" y="583" class="co-l">ДАТЧИКИ</text>
+          </g>
+          <g class="callout" id="co-2">
+            <line x1="590" y1="687" x2="710" y2="687" class="leader"/><circle cx="590" cy="687" r="5" class="leader-dot"/>
+            <circle cx="744" cy="687" r="32" class="co-c"/><text x="744" y="699" class="co-n">3</text>
+            <g class="co-ok"><circle cx="770" cy="662" r="15"/><text x="770" y="672">✓</text></g>
+            <text x="744" y="750" class="co-l">КНОПКИ</text>
+          </g>
+        </g>
+
+        <!-- ПУЛЬТ: 560×740 -->
+        <g id="console" transform="translate(80 160)">
+          <!-- антена -->
+          <g class="antenna">
+            <rect x="412" y="48" width="36" height="16" rx="4" class="ant-base"/>
+            <line x1="430" y1="50" x2="430" y2="18" class="ant-rod"/>
+            <circle cx="430" cy="14" r="13" class="ant-led" id="ant-led"/>
+          </g>
+          <!-- корпус -->
+          <rect x="10" y="60" width="540" height="670" rx="44" class="body" id="body" pathLength="1000"/>
+          <rect x="24" y="74" width="512" height="642" rx="34" class="body-inner"/>
+          <text x="50" y="94" class="body-label">ПЕ-08</text>
+          <text x="510" y="94" class="body-label" text-anchor="end">LetMe</text>
+
+          <!-- слоти -->
+          <g class="slot" id="slot-0">
+            <rect x="50" y="105" width="460" height="170" rx="18"/>
+            <text x="280" y="212" class="q">?</text>
+          </g>
+          <g class="slot" id="slot-1">
+            <rect x="50" y="300" width="460" height="120" rx="18"/>
+            <text x="280" y="382" class="q">?</text>
+          </g>
+          <g class="slot" id="slot-2">
+            <rect x="50" y="445" width="460" height="165" rx="18"/>
+            <text x="280" y="550" class="q">?</text>
+          </g>
+
+          <!-- кнопка СИГНАЛ (порожній контур) -->
+          <g class="signal">
+            <rect x="130" y="628" width="300" height="84" rx="42"/>
+            <text x="280" y="667" class="sig-t">📣 СИГНАЛ</text>
+            <text x="280" y="699" class="sig-s">сьогодні</text>
+          </g>
+
+          <!-- МОДУЛЬ 1: дисплей -->
+          <g class="part" id="part-0">
+            <rect x="50" y="105" width="460" height="170" rx="18" class="plate disp-plate"/>
+            <rect x="70" y="123" width="420" height="134" rx="8" class="scr"/>
+            <g clip-path="url(#screen-clip)">
+              <g class="scan" id="scan">
+                <rect x="70" y="0" width="420" height="6" class="scanline"/>
+                <rect x="70" y="20" width="420" height="2" class="scanline thin"/>
+                <rect x="70" y="40" width="420" height="2" class="scanline thin"/>
+              </g>
+              <g class="screen-lines">
+                <line x1="70" y1="150" x2="490" y2="150"/><line x1="70" y1="180" x2="490" y2="180"/>
+                <line x1="70" y1="210" x2="490" y2="210"/><line x1="70" y1="240" x2="490" y2="240"/>
+              </g>
+            </g>
+            <text x="280" y="203" class="disp-t" id="disp-t"></text>
+            <text x="280" y="180" class="disp-ok" id="disp-ok">СИСТЕМА OK ✓</text>
+            <text x="280" y="228" class="disp-sub" id="disp-sub"></text>
+            <g class="screws"></g>
+          </g>
+
+          <!-- МОДУЛЬ 2: датчики -->
+          <g class="part" id="part-1">
+            <rect x="50" y="300" width="460" height="120" rx="18" class="plate"/>
+            <g class="leds">
+              <g class="led"><circle cx="112" cy="340" r="21" class="led-c" style="--c:#3BD16F"/></g>
+              <g class="led"><circle cx="196" cy="340" r="21" class="led-c" style="--c:#A6E22E"/></g>
+              <g class="led"><circle cx="280" cy="340" r="21" class="led-c" style="--c:#FFC629"/></g>
+              <g class="led"><circle cx="364" cy="340" r="21" class="led-c" style="--c:#FF8A2A"/></g>
+              <g class="led"><circle cx="448" cy="340" r="21" class="led-c" style="--c:#F0432E"/></g>
+            </g>
+            <text x="280" y="400" class="sens-t" id="sens-t"></text>
+            <g class="screws"></g>
+          </g>
+
+          <!-- МОДУЛЬ 3: кнопки -->
+          <g class="part" id="part-2">
+            <rect x="50" y="445" width="460" height="165" rx="18" class="plate"/>
+            <g class="btns">
+              <g class="pbtn"><circle cx="145" cy="508" r="44" class="pbtn-ring"/><circle cx="145" cy="508" r="34" class="pbtn-c" style="--c:#2EE6C9"/></g>
+              <g class="pbtn"><circle cx="280" cy="508" r="44" class="pbtn-ring"/><circle cx="280" cy="508" r="34" class="pbtn-c" style="--c:#FFC629"/></g>
+              <g class="pbtn"><circle cx="415" cy="508" r="44" class="pbtn-ring"/><circle cx="415" cy="508" r="34" class="pbtn-c" style="--c:#2B4BF2"/></g>
+            </g>
+            <text x="145" y="592" class="btn-t" id="btn-t-0"></text>
+            <text x="280" y="592" class="btn-t" id="btn-t-1"></text>
+            <text x="415" y="592" class="btn-t" id="btn-t-2"></text>
+            <g class="screws"></g>
+          </g>
+
+          <g id="sparks"></g>
+        </g>
+      </svg>
+
+      <div class="banner" id="banner"><span>✓</span> ДІАГНОСТИКУ ПРОЙДЕНО</div>
+    </section>
+
+    <div id="confetti"></div>
+
+    <!-- панель керування -->
+    <nav class="panel" id="panel">
+      <button type="button" id="b-examples" title="Пробіл">👀 Приклади</button>
+      <button type="button" id="b-install" title="Enter">⚙️ Встановити модуль</button>
+      <button type="button" id="b-back" title="Backspace">◀ Назад</button>
+      <button type="button" id="b-home" title="Esc">🗂 До справ</button>
+      <span class="sep"></span>
+      <button type="button" id="b-sound" class="icon" title="M — звук">🔇</button>
+      <button type="button" id="b-full" class="icon" title="F — повний екран">⛶</button>
+    </nav>
+  </div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
